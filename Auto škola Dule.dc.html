@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="description" content="Auto škola Dule — savremena obuka i strpljivi instruktori u Kruševcu i Varvarinu. Osam kategorija, izbor instruktora, vozila i termina, online upis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+  body { margin: 0; background: #ffffff; }
+  ::selection { background: #E01B24; color: #fff; }
+  a { color: #0b2557; text-decoration: none; }
+  a:hover { color: #E01B24; }
+  * { box-sizing: border-box; }
+  @media (min-width: 1000px) {
+    .dule-desknav { display: flex !important; }
+    .dule-navcta { display: inline-block !important; }
+    .dule-burger { display: none !important; }
+  }
+  @media (max-width: 640px) { .dule-mobilebar { display: flex !important; } }
+  @media (min-width: 1040px) { .dule-hero-side { display: block !important; } }
+  @media (min-width: 680px) { .dule-form { grid-template-columns: repeat(2, 1fr) !important; } }
+</style>
+</helmet>
+
+<div style="font-family: Manrope, system-ui, sans-serif; background: #ffffff; color: #26313d; min-height: 100vh; overflow-x: hidden;">
+
+  <!-- ============ STICKY NAV ============ -->
+  <header style="position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,0.93); backdrop-filter: blur(14px); border-bottom: 1px solid #e5eaf0; box-shadow: 0 2px 12px rgba(11,37,87,0.05);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 20px; height: 76px; display: flex; align-items: center; gap: 20px;">
+      <a href="#/pocetna" style="display: flex; align-items: center; gap: 12px; flex-shrink: 0;">
+        <img src="uploads/pasted-1784831520196-0.png" alt="Auto škola Dule logo" style="height: 50px; width: auto;">
+      </a>
+      <nav class="dule-desknav" style="display: none; align-items: center; gap: 2px; margin-left: auto;">
+        <a href="#/pocetna" style="{{ nav.pocetna }}" style-hover="color: #E01B24; background: #eef3fa;">Početna</a>
+        <div style="position: relative;" onMouseEnter="{{ openCatMenu }}" onMouseLeave="{{ closeCatMenu }}">
+          <button onClick="{{ toggleCatMenu }}" style="{{ navCatBtn }}" style-hover="color: #E01B24; background: #eef3fa;">Kategorije <span style="font-size: 10px;">▾</span></button>
+          <sc-if value="{{ catMenuOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; top: 100%; left: 0; margin-top: 6px; background: #fff; border: 1px solid #e5eaf0; border-radius: 12px; padding: 8px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; min-width: 280px; box-shadow: 0 20px 50px rgba(11,37,87,0.18);">
+              <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="8">
+                <a href="#/kategorije" onClick="{{ cat.openDetail }}" style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; color: #3a4655;" style-hover="background: #eef3fa; color: #E01B24;">
+                  <span style="width: 36px; height: 27px; border-radius: 5px; background: #e9f4fb; color: #0b2557; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px;">{{ cat.code }}</span>
+                  <span style="font-size: 12.5px; font-weight: 500;">{{ cat.vehicle }}</span>
+                </a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <a href="#/obuka" style="{{ nav.obuka }}" style-hover="color: #E01B24; background: #eef3fa;">Obuka</a>
+        <a href="#/vozni" style="{{ nav.vozni }}" style-hover="color: #E01B24; background: #eef3fa;">Vozni park</a>
+        <a href="#/tim" style="{{ nav.tim }}" style-hover="color: #E01B24; background: #eef3fa;">Tim</a>
+        <a href="#/cenovnik" style="{{ nav.cenovnik }}" style-hover="color: #E01B24; background: #eef3fa;">Cenovnik</a>
+        <a href="#/kondicioni" style="{{ nav.kondicioni }}" style-hover="color: #E01B24; background: #eef3fa;">Kondicioni</a>
+        <a href="#/kontakt" style="{{ nav.kontakt }}" style-hover="color: #E01B24; background: #eef3fa;">Kontakt</a>
+      </nav>
+      <a href="#/upis" class="dule-navcta" style="display: none; margin-left: 8px; background: #E01B24; color: #fff; font-weight: 700; font-size: 13.5px; padding: 12px 18px; border-radius: 9px; letter-spacing: .3px; box-shadow: 0 6px 18px rgba(224,27,36,0.3); flex-shrink: 0;" style-hover="background: #c4141c; color: #fff;">UPIŠI SE ONLINE</a>
+      <button onClick="{{ toggleMobileMenu }}" class="dule-burger" aria-label="Meni" style="margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; background: #eef3fa; border: 1px solid #e5eaf0; cursor: pointer;">
+        <span style="color: #0b2557; font-size: 20px;">☰</span>
+      </button>
+    </div>
+    <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top: 1px solid #e5eaf0; background: #fff; padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 2px;">
+        <a href="#/pocetna" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px; border-bottom: 1px solid #eef3f8;">Početna</a>
+        <a href="#/kategorije" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px; border-bottom: 1px solid #eef3f8;">Kategorije</a>
+        <a href="#/obuka" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px; border-bottom: 1px solid #eef3f8;">Kako izgleda obuka</a>
+        <a href="#/vozni" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px; border-bottom: 1px solid #eef3f8;">Vozni park</a>
+        <a href="#/tim" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px; border-bottom: 1px solid #eef3f8;">Naš tim</a>
+        <a href="#/cenovnik" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px; border-bottom: 1px solid #eef3f8;">Cenovnik</a>
+        <a href="#/kondicioni" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px; border-bottom: 1px solid #eef3f8;">Kondicioni časovi</a>
+        <a href="#/onama" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px; border-bottom: 1px solid #eef3f8;">O nama</a>
+        <a href="#/kontakt" onClick="{{ closeMobileMenu }}" style="color: #2a3542; font-weight: 600; padding: 13px 8px;">Kontakt</a>
+        <a href="#/upis" onClick="{{ closeMobileMenu }}" style="margin-top: 12px; text-align: center; background: #E01B24; color: #fff; font-weight: 700; padding: 14px; border-radius: 10px;">UPIŠI SE ONLINE</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ============ PROMOTION ============ -->
+  <sc-if value="{{ promotion.active }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #E01B24;">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: center; text-align: center; color: #fff;">
+        <strong style="font-family: 'Space Grotesk', sans-serif; font-size: 17px;">{{ promotion.title }}</strong>
+        <span style="opacity: .92;">{{ promotion.text }}</span>
+        <a href="#/upis" style="background: #fff; color: #E01B24; font-weight: 700; padding: 9px 18px; border-radius: 8px;" style-hover="background: #0b2557; color: #fff;">Prijavi se</a>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: POČETNA -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isPocetna }}" hint-placeholder-val="{{ true }}">
+    <section style="position: relative;">
+      <div style="position: relative; min-height: 640px; display: flex; align-items: center; background: #0b2557; overflow: hidden;">
+        <div style="position: absolute; inset: 0;">
+          <image-slot id="hero-bg" shape="rect" fit="cover" placeholder="Prevuci fotografiju vozila u vožnji (privremena slika)"></image-slot>
+        </div>
+        <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgba(8,26,64,0.92) 0%, rgba(8,26,64,0.8) 48%, rgba(8,26,64,0.35) 100%);"></div>
+        <div style="max-width: 1240px; margin: 0 auto; padding: 96px 20px; width: 100%; position: relative; z-index: 2; display: flex; align-items: center; gap: 48px;">
+          <div style="flex: 1; min-width: 0; max-width: 780px;">
+            <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(52,169,225,0.2); border: 1px solid rgba(52,169,225,0.6); color: #7fd0f5; font-weight: 700; font-size: 12.5px; letter-spacing: .5px; padding: 8px 14px; border-radius: 100px;">SIGURNOST · STRPLJENJE · POVERENJE</span>
+            <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(38px, 6vw, 70px); line-height: 1.02; margin: 22px 0 0; letter-spacing: -1px; color: #fff; text-wrap: balance;">Ne učimo te samo da položiš.<br><span style="color: #34a9e1;">Učimo te da voziš.</span></h1>
+            <p style="font-size: clamp(16px, 2.2vw, 20px); color: #c3cfe4; line-height: 1.55; margin: 24px 0 0; max-width: 630px; text-wrap: pretty;">Savremena obuka, strpljivi instruktori i mogućnost izbora termina, vozila i instruktora — u Kruševcu i Varvarinu.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px;">
+              <a href="#/upis" style="background: #E01B24; color: #fff; font-weight: 700; font-size: 15.5px; padding: 16px 30px; border-radius: 11px; letter-spacing: .3px; box-shadow: 0 10px 30px rgba(224,27,36,0.45);" style-hover="background: #ff2530; color: #fff;">UPIŠI SE ONLINE</a>
+              <a href="#/kategorije" style="background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 700; font-size: 15.5px; padding: 16px 30px; border-radius: 11px;" style-hover="background: rgba(255,255,255,0.2); color: #fff;">POGLEDAJ KATEGORIJE</a>
+            </div>
+            <p style="font-size: 14.5px; color: #9fb0c9; margin-top: 26px; line-height: 1.5;">Nisi siguran koja kategorija ili vrsta obuke ti je potrebna? Pozovi nas na <a href="tel:+3810606037037" style="color: #7fd0f5; font-weight: 700;">060 6 037 037</a>.</p>
+          </div>
+          <div class="dule-hero-side" style="display: none; width: 400px; flex-shrink: 0;">
+            <div style="position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 24px 60px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.15);">
+              <image-slot id="hero-side" shape="rect" fit="cover" src="uploads/pasted-1784834829584-0.png" placeholder="Prevuci foto instruktora ili vozila (portret)"></image-slot>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #34a9e1;">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 24px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px;">
+        <sc-for list="{{ trustItems }}" as="t" hint-placeholder-count="5">
+          <div style="text-align: center; padding: 8px;">
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; color: #fff;">{{ t.big }}</div>
+            <div style="font-size: 13px; color: #eaf7ff; margin-top: 5px; line-height: 1.35;">{{ t.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="padding: 84px 20px; max-width: 1240px; margin: 0 auto;">
+      <div style="max-width: 780px;">
+        <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">ZAŠTO AUTO ŠKOLA DULE</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3.6vw, 40px); margin: 12px 0 0; letter-spacing: -.5px; line-height: 1.15; color: #0b2557; text-wrap: balance;">Vožnja se najbolje uči tamo gde smeš da pitaš, pogrešiš i pokušaš ponovo.</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 40px;">
+        <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="10">
+          <div style="display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #e5eaf0; border-radius: 14px; padding: 20px;">
+            <span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; background: #e9f4fb; display: grid; place-items: center; font-size: 19px;">{{ b.icon }}</span>
+            <span style="font-size: 14.5px; color: #2a3542; font-weight: 500; line-height: 1.4; padding-top: 8px;">{{ b.text }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="padding: 0 20px 84px;">
+      <div style="max-width: 1240px; margin: 0 auto; background: #34a9e1; border-radius: 22px; padding: clamp(32px, 5vw, 60px); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: -60px; right: -40px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,0.16);"></div>
+        <div style="max-width: 660px; position: relative;">
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 40px); margin: 0; letter-spacing: -.5px; color: #fff;">Plašiš se prvog časa? <span style="color: #0b2557;">Nisi jedini.</span></h2>
+          <p style="color: #f0faff; font-size: 17px; line-height: 1.6; margin: 20px 0 0; text-wrap: pretty;">Ne očekujemo da već znaš da voziš — zato i dolaziš na obuku. Instruktor je tu da ti objasni svaki korak, pomogne da savladaš tremu i postepeno izgradiš sigurnost za volanom.</p>
+          <a href="#/kontakt" style="display: inline-block; margin-top: 28px; background: #fff; color: #0b2557; font-weight: 700; padding: 15px 28px; border-radius: 11px;" style-hover="background: #E01B24; color: #fff;">Razgovaraj sa nama pre upisa</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 0 20px 84px; max-width: 1240px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto;">
+        <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">PRIJATELJI</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 40px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Prijatelji auto škole</h2>
+        <p style="color: #55606d; font-size: 15.5px; line-height: 1.55; margin: 12px 0 0;">Partneri i prijatelji sa kojima gradimo lokalnu vozačku zajednicu.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
+        <sc-for list="{{ partners }}" as="p" hint-placeholder-count="3">
+          <div style="background: #fff; border: 1px solid #e5eaf0; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+            <div style="width: 100%; height: 120px; position: relative;">
+              <image-slot id="{{ p.slotId }}" shape="rounded" radius="10" fit="contain" placeholder="{{ p.placeholder }}"></image-slot>
+            </div>
+            <span style="font-size: 14px; font-weight: 600; color: #0b2557; text-align: center;">{{ p.name }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="font-family: monospace; font-size: 12px; color: #8a929e; margin-top: 18px; text-align: center;">Prevuci prave logotipe partnera; linkove ka njihovim stranicama — DOPUNITI.</p>
+    </section>
+
+    <section style="background: linear-gradient(135deg, #E01B24 0%, #b8141c 100%); padding: 80px 20px;">
+      <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4.5vw, 46px); margin: 0; letter-spacing: -.5px; color: #fff; text-wrap: balance;">Tvoja vozačka priča može da počne danas.</h2>
+        <p style="color: rgba(255,255,255,0.92); font-size: 17px; line-height: 1.6; margin: 18px auto 0; max-width: 620px; text-wrap: pretty;">Izaberi kategoriju i pošalji prijavu. Javićemo ti se sa svim informacijama o upisu, terminima i početku obuke.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; margin-top: 30px;">
+          <a href="#/upis" style="background: #fff; color: #E01B24; font-weight: 700; font-size: 15.5px; padding: 16px 34px; border-radius: 11px;" style-hover="background: #0b2557; color: #fff;">POŠALJI PRIJAVU</a>
+          <span style="color: #fff; font-weight: 600;">Ili nas pozovi: <a href="tel:+3810606037037" style="color: #fff; text-decoration: underline;">060 6 037 037</a></span>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: KATEGORIJE -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isKategorije }}" hint-placeholder-val="{{ false }}">
+    <section style="padding: 64px 20px 84px; max-width: 1240px; margin: 0 auto;">
+      <div style="max-width: 640px;">
+        <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">KATEGORIJE</span>
+        <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Izaberi svoju kategoriju</h1>
+        <p style="color: #55606d; font-size: 16.5px; line-height: 1.55; margin: 14px 0 0;">Osam kategorija na dve lokacije. Klikni na „Saznaj više“ za detalje ili odmah pošalji prijavu.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; margin-top: 40px;">
+        <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="8">
+          <div style="{{ cat.cardStyle }}">
+            <sc-if value="{{ cat.featured }}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; top: 14px; right: 14px; background: #E01B24; color: #fff; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 100px; letter-spacing: .5px;">NAJČEŠĆI IZBOR</span>
+            </sc-if>
+            <div style="display: flex; align-items: baseline; gap: 12px;">
+              <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; color: {{ cat.codeColor }}; line-height: 1;">{{ cat.code }}</span>
+              <span style="font-size: 13.5px; color: #7a8290; font-weight: 600;">{{ cat.vehicle }}</span>
+            </div>
+            <p style="font-size: 14.5px; color: #55606d; line-height: 1.5; margin: 16px 0 0; flex-grow: 1;">{{ cat.desc }}</p>
+            <div style="font-size: 12.5px; color: #8a929e; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid #eef3f8;">{{ cat.condition }}</div>
+            <div style="display: flex; gap: 8px; margin-top: 16px;">
+              <button onClick="{{ cat.openDetail }}" style="flex: 1; background: #eef3fa; border: 1px solid #dbe6f2; color: #0b2557; font-weight: 600; font-size: 13.5px; padding: 11px; border-radius: 9px; cursor: pointer; font-family: inherit;" style-hover="background: #e2ecf7;">Saznaj više</button>
+              <a href="#/upis" style="flex: 1; text-align: center; background: #E01B24; color: #fff; font-weight: 700; font-size: 13.5px; padding: 11px; border-radius: 9px;" style-hover="background: #c4141c; color: #fff;">Prijavi se</a>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: OBUKA -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isObuka }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #f4f7fa; padding: 64px 20px 84px;">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div style="max-width: 700px;">
+          <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">KAKO IZGLEDA OBUKA</span>
+          <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Od prijave do vozačke</h1>
+          <p style="color: #55606d; font-size: 16.5px; line-height: 1.55; margin: 14px 0 0; text-wrap: pretty;">Ne moraš unapred da znaš kako sve funkcioniše. Vodimo te kroz svaki korak — od prve prijave do trenutka kada samostalno sedneš za volan.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 40px;">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+            <div style="background: #fff; border: 1px solid #e5eaf0; border-radius: 16px; padding: 26px;">
+              <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #bcdcf0; line-height: 1;">{{ s.num }}</span>
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin: 12px 0 0; color: #0b2557;">{{ s.title }}</h3>
+              <p style="color: #55606d; font-size: 14px; line-height: 1.5; margin: 8px 0 0;">{{ s.text }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top: 40px; background: #fff; border: 1px solid #e5eaf0; border-radius: 18px; padding: clamp(28px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+          <div style="max-width: 560px;">
+            <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin: 0; color: #0b2557;">Spreman/na da počneš?</h2>
+            <p style="color: #55606d; font-size: 15px; line-height: 1.55; margin: 10px 0 0;">Pošalji prijavu i vodimo te kroz ceo proces — od dokumentacije do izlaska na ispit.</p>
+          </div>
+          <a href="#/upis" style="background: #E01B24; color: #fff; font-weight: 700; padding: 15px 28px; border-radius: 11px; white-space: nowrap;" style-hover="background: #c4141c; color: #fff;">UPIŠI SE ONLINE</a>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: VOZNI PARK -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isVozni }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #f4f7fa; padding: 64px 20px 84px;">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
+          <div style="max-width: 560px;">
+            <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">VOZNI PARK</span>
+            <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Vozila na kojima učiš</h1>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ fleetFilters }}" as="f" hint-placeholder-count="5">
+              <button onClick="{{ f.select }}" style="{{ f.style }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; margin-top: 36px;">
+          <sc-for list="{{ visibleFleet }}" as="v" hint-placeholder-count="6">
+            <div style="background: #fff; border: 1px solid #e5eaf0; border-radius: 16px; overflow: hidden;">
+              <div style="height: 168px; position: relative;">
+                <image-slot id="{{ v.slotId }}" shape="rect" fit="cover" placeholder="Prevuci foto vozila"></image-slot>
+                <span style="position: absolute; top: 12px; left: 12px; z-index: 2; background: #E01B24; color: #fff; font-weight: 700; font-size: 12px; padding: 5px 11px; border-radius: 7px;">{{ v.category }}</span>
+              </div>
+              <div style="padding: 18px 20px;">
+                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; margin: 0; color: #0b2557;">{{ v.name }}</h3>
+                <div style="display: flex; gap: 8px; margin: 10px 0 0; flex-wrap: wrap;">
+                  <span style="font-size: 12px; color: #55606d; background: #f4f7fa; padding: 4px 9px; border-radius: 6px;">{{ v.gearbox }}</span>
+                  <span style="font-size: 12px; color: #55606d; background: #f4f7fa; padding: 4px 9px; border-radius: 6px;">{{ v.typeLabel }}</span>
+                </div>
+                <p style="color: #55606d; font-size: 13.5px; line-height: 1.5; margin: 12px 0 0;">{{ v.desc }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="font-family: monospace; font-size: 12px; color: #8a929e; margin-top: 20px;">Marke, modeli i tačan broj vozila — DOPUNITI sa postojećeg sajta i POTVRDITI pre objave.</p>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: TIM -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isTim }}" hint-placeholder-val="{{ false }}">
+    <section style="padding: 64px 20px 84px; max-width: 1240px; margin: 0 auto;">
+      <div style="max-width: 640px;">
+        <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">NAŠ TIM</span>
+        <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Ljudi koji te uče da voziš</h1>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 40px;">
+        <sc-for list="{{ team }}" as="m" hint-placeholder-count="4">
+          <div style="background: #fff; border: 1px solid #e5eaf0; border-radius: 16px; overflow: hidden;">
+            <div style="height: 230px; position: relative;">
+              <image-slot id="{{ m.slotId }}" shape="rect" fit="cover" placeholder="Prevuci foto instruktora"></image-slot>
+            </div>
+            <div style="padding: 18px 20px;">
+              <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; margin: 0; color: #0b2557;">{{ m.name }}</h3>
+              <div style="color: #E01B24; font-size: 13px; font-weight: 600; margin: 4px 0 0;">{{ m.role }}</div>
+              <div style="color: #8a929e; font-size: 12.5px; margin: 8px 0 0;">Kategorije: {{ m.categories }}</div>
+              <p style="color: #55606d; font-size: 13.5px; line-height: 1.5; margin: 12px 0 0; font-style: italic;">„{{ m.quote }}“</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top: 64px;">
+        <div style="max-width: 640px;">
+          <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">ISKUSTVA KANDIDATA</span>
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(24px, 3.4vw, 34px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Zašto nas preporučuju</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 28px;">
+          <sc-for list="{{ testimonials }}" as="r" hint-placeholder-count="3">
+            <div style="background: #fff; border: 1px dashed #c3ccd8; border-radius: 16px; padding: 24px;">
+              <div style="color: #f5a623; font-size: 15px; letter-spacing: 2px;">★★★★★</div>
+              <p style="color: #55606d; font-size: 14.5px; line-height: 1.55; margin: 14px 0 0;">{{ r.text }}</p>
+              <div style="color: #8a929e; font-size: 12.5px; margin: 16px 0 0;">{{ r.author }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: CENOVNIK -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isCenovnik }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #f4f7fa; padding: 64px 20px 84px;">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div style="max-width: 640px;">
+          <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">CENOVNIK</span>
+          <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Cene po kategorijama</h1>
+          <p style="color: #55606d; font-size: 15.5px; line-height: 1.5; margin: 12px 0 0;">Za dodatna pitanja o sadržaju paketa pozovi nas — rado ćemo ti objasniti šta je uključeno.</p>
+        </div>
+        <div style="margin-top: 32px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid #e5eaf0;">
+          <table style="border-collapse: collapse; width: 100%; min-width: 820px; background: #fff;">
+            <thead>
+              <tr>
+                <th rowspan="2" style="padding: 11px 10px; border: 1px solid #17408a; background: #0b2557; color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; text-align: center; min-width: 66px;">Kategorija</th>
+                <th rowspan="2" style="padding: 11px 10px; border: 1px solid #17408a; background: #0b2557; color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; text-align: center; min-width: 118px;">Nema vozačku dozvolu</th>
+                <th colspan="8" style="padding: 11px 10px; border: 1px solid #17408a; background: #E01B24; color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; text-align: center;">Kandidat već ima dozvolu za kategoriju</th>
+              </tr>
+              <tr>
+                <sc-for list="{{ priceCols }}" as="col" hint-placeholder-count="8">
+                  <th style="padding: 9px 8px; border: 1px solid #17408a; background: #0f2f6e; color: #cfe0f7; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12.5px; text-align: center;">{{ col }}</th>
+                </sc-for>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ priceTable }}" as="row" hint-placeholder-count="8">
+                <tr>
+                  <td style="{{ row.catStyle }}">{{ row.cat }}</td>
+                  <td style="{{ row.noneStyle }}">{{ row.noneText }}</td>
+                  <sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="8">
+                    <td style="{{ c.style }}">{{ c.text }}</td>
+                  </sc-for>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top: 18px; font-size: 13.5px; color: #55606d; line-height: 1.6;">
+          <div>* Cene su izražene u dinarima (RSD).</div>
+          <div>* U cenu su uračunate i takse MUP-a za polaganje teorijskog i praktičnog ispita.</div>
+        </div>
+        <a href="#/upis" style="display: inline-block; margin-top: 26px; background: #E01B24; color: #fff; font-weight: 700; padding: 15px 30px; border-radius: 11px;" style-hover="background: #c4141c; color: #fff;">Prijavi se online</a>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: KONDICIONI -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isKondicioni }}" hint-placeholder-val="{{ false }}">
+    <section style="padding: 64px 20px 84px;">
+      <div style="max-width: 1240px; margin: 0 auto; background: #fff; border: 1px solid #e5eaf0; border-radius: 22px; padding: clamp(32px, 5vw, 56px); box-shadow: 0 18px 50px rgba(11,37,87,0.07);">
+        <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">KONDICIONI ČASOVI</span>
+        <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 40px); margin: 12px 0 0; letter-spacing: -.5px; max-width: 660px; color: #0b2557; text-wrap: balance;">Imaš vozačku, ali nemaš sigurnost za volanom?</h1>
+        <p style="color: #55606d; font-size: 16.5px; line-height: 1.6; margin: 18px 0 0; max-width: 700px; text-wrap: pretty;">Kondicioni časovi su namenjeni vozačima koji žele da se vrate u saobraćaj bez pritiska, savladaju parkiranje, gradsku vožnju, raskrsnice ili konkretne situacije koje im izazivaju nelagodu. Program se u potpunosti prilagođava tebi.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 28px 0 0;">
+          <div style="background: #f4f7fa; border-radius: 12px; padding: 18px;"><strong style="color: #0b2557; font-size: 14px;">Parkiranje</strong><div style="color: #55606d; font-size: 13.5px; margin-top: 5px;">Uzdužno, koso i pod pravim uglom, bez pritiska.</div></div>
+          <div style="background: #f4f7fa; border-radius: 12px; padding: 18px;"><strong style="color: #0b2557; font-size: 14px;">Gradska vožnja</strong><div style="color: #55606d; font-size: 13.5px; margin-top: 5px;">Raskrsnice, kolone i saobraćaj u špicu.</div></div>
+          <div style="background: #f4f7fa; border-radius: 12px; padding: 18px;"><strong style="color: #0b2557; font-size: 14px;">Tvoj tempo</strong><div style="color: #55606d; font-size: 13.5px; margin-top: 5px;">Broj časova i sadržaj prilagođavamo tebi.</div></div>
+        </div>
+        <a href="#/upis" style="display: inline-block; margin-top: 28px; background: #E01B24; color: #fff; font-weight: 700; padding: 15px 30px; border-radius: 11px; box-shadow: 0 10px 30px rgba(224,27,36,0.28);" style-hover="background: #c4141c; color: #fff;">ZAKAŽI KONDICIONI ČAS</a>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: O NAMA -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isOnama }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #0b2557; padding: 64px 20px 84px;">
+      <div style="max-width: 1000px; margin: 0 auto;">
+        <span style="color: #7fd0f5; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">O NAMA</span>
+        <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 4vw, 40px); margin: 12px 0 0; letter-spacing: -.5px; color: #fff; max-width: 760px; text-wrap: balance;">Škola koja je rasla zahvaljujući preporukama svojih kandidata.</h1>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 28px;">
+          <p style="color: #c3cfe4; font-size: 16px; line-height: 1.65; margin: 0; text-wrap: pretty;">Auto škola Dule osnovana je u junu 2018. godine. Počeli smo kao mali tim sa svega nekoliko vozila, a danas radimo na dve lokacije — u Kruševcu i Varvarinu — sa proširenim voznim parkom i većim timom instruktora i predavača.</p>
+          <p style="color: #c3cfe4; font-size: 16px; line-height: 1.65; margin: 0; text-wrap: pretty;">Više od 80% naših kandidata dolazi na preporuku — i to je podatak na koji smo najponosniji. Ne trudimo se da budemo najveći, već škola kojoj ćeš mirne duše preporučiti prijatelja, brata ili svoje dete. Nudimo osam kategorija: AM, A1, A2, A, B, BE, C i CE.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;">
+          <a href="#/kontakt" style="background: #34a9e1; color: #fff; font-weight: 700; padding: 14px 26px; border-radius: 11px;" style-hover="background: #1f8fc7; color: #fff;">Kontaktiraj nas</a>
+          <a href="#/upis" style="background: #E01B24; color: #fff; font-weight: 700; padding: 14px 26px; border-radius: 11px;" style-hover="background: #c4141c; color: #fff;">Upiši se online</a>
+        </div>
+        <p style="font-family: monospace; font-size: 12px; color: #7f92ac; margin-top: 24px;">Broj zaposlenih i vozila = promenljive vrednosti, POTVRDITI pre objave. Simulator vožnje / edukativne naočare / posebni programi — ne objavljivati dok vlasnik ne potvrdi.</p>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: UPIS -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isUpis }}" hint-placeholder-val="{{ false }}">
+    <section style="padding: 64px 20px 84px; max-width: 900px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 640px; margin: 0 auto;">
+        <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">ONLINE UPIS</span>
+        <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Pošalji prijavu</h1>
+        <p style="color: #55606d; font-size: 16px; line-height: 1.55; margin: 14px 0 0;">Popuni formular i javićemo ti se sa svim informacijama o upisu, terminima i početku obuke.</p>
+      </div>
+
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 36px; background: #fff; border: 1px solid #cfe6d4; border-radius: 18px; padding: 40px; text-align: center; box-shadow: 0 18px 50px rgba(11,37,87,0.07);">
+          <div style="width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: #e7f6ea; color: #2e9e4f; display: grid; place-items: center; font-size: 28px;">✓</div>
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 18px 0 0; color: #0b2557;">Podaci su ispravno popunjeni</h3>
+          <p style="color: #55606d; line-height: 1.6; margin: 12px 0 0;">Formular je validiran i spreman za slanje. Kada se poveže servis za slanje (Formspree / Resend / postojeći backend), prijava će stizati na <strong>autoskoladule@gmail.com</strong>.</p>
+          <div style="background: #fff7e6; border: 1px solid #f0deb0; border-radius: 10px; padding: 12px 16px; margin-top: 18px; font-size: 13px; color: #8a6d1f; text-align: left;">⚠ Napomena za developera: slanje još nije povezano — ne prikazujemo lažnu potvrdu isporuke. Uputstvo je u siteData (formEndpoint).</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px;">
+            <a href="{{ mailtoLink }}" style="background: #E01B24; color: #fff; font-weight: 700; padding: 13px 24px; border-radius: 10px;" style-hover="background: #c4141c; color: #fff;">Pošalji e-mailom odmah</a>
+            <button onClick="{{ resetForm }}" style="background: #eef3fa; border: 1px solid #dbe6f2; color: #0b2557; font-weight: 600; padding: 13px 24px; border-radius: 10px; cursor: pointer; font-family: inherit;">Nova prijava</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ handleSubmit }}" novalidate="true" class="dule-form" style="margin-top: 36px; background: #fff; border: 1px solid #e5eaf0; border-radius: 18px; padding: clamp(24px, 4vw, 40px); box-shadow: 0 18px 50px rgba(11,37,87,0.07); display: grid; grid-template-columns: 1fr; gap: 18px;">
+          <div style="grid-column: 1 / -1;">
+            <label for="f-name" style="{{ labelStyle }}">Ime i prezime <span style="color:#E01B24;">*</span></label>
+            <input id="f-name" type="text" value="{{ form.name }}" onInput="{{ onName }}" style="{{ nameFieldStyle }}" placeholder="npr. Marko Marković">
+            <sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><div style="{{ errStyle }}">{{ err.name }}</div></sc-if>
+          </div>
+          <div>
+            <label for="f-phone" style="{{ labelStyle }}">Broj telefona <span style="color:#E01B24;">*</span></label>
+            <input id="f-phone" type="tel" value="{{ form.phone }}" onInput="{{ onPhone }}" style="{{ phoneFieldStyle }}" placeholder="06x xxx xxxx">
+            <sc-if value="{{ err.phone }}" hint-placeholder-val="{{ false }}"><div style="{{ errStyle }}">{{ err.phone }}</div></sc-if>
+          </div>
+          <div>
+            <label for="f-email" style="{{ labelStyle }}">E-mail</label>
+            <input id="f-email" type="email" value="{{ form.email }}" onInput="{{ onEmail }}" style="{{ emailFieldStyle }}" placeholder="ime@primer.rs">
+            <sc-if value="{{ err.email }}" hint-placeholder-val="{{ false }}"><div style="{{ errStyle }}">{{ err.email }}</div></sc-if>
+          </div>
+          <div>
+            <label for="f-loc" style="{{ labelStyle }}">Lokacija <span style="color:#E01B24;">*</span></label>
+            <select id="f-loc" value="{{ form.location }}" onChange="{{ onLocation }}" style="{{ locFieldStyle }}">
+              <option value="">Izaberi lokaciju</option>
+              <option value="Kruševac">Kruševac</option>
+              <option value="Varvarin">Varvarin</option>
+            </select>
+            <sc-if value="{{ err.location }}" hint-placeholder-val="{{ false }}"><div style="{{ errStyle }}">{{ err.location }}</div></sc-if>
+          </div>
+          <div>
+            <label for="f-cat" style="{{ labelStyle }}">Željena kategorija <span style="color:#E01B24;">*</span></label>
+            <select id="f-cat" value="{{ form.category }}" onChange="{{ onCategory }}" style="{{ catFieldStyle }}">
+              <option value="">Izaberi kategoriju</option>
+              <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="8">
+                <option value="{{ cat.code }}">{{ cat.optionLabel }}</option>
+              </sc-for>
+              <option value="Kondicioni">Kondicioni časovi</option>
+            </select>
+            <sc-if value="{{ err.category }}" hint-placeholder-val="{{ false }}"><div style="{{ errStyle }}">{{ err.category }}</div></sc-if>
+          </div>
+          <div>
+            <label for="f-lic" style="{{ labelStyle }}">Već posedujem vozačku dozvolu</label>
+            <select id="f-lic" value="{{ form.hasLicense }}" onChange="{{ onLicense }}" style="{{ fieldBase }}">
+              <option value="">Izaberi</option>
+              <option value="Ne">Ne</option>
+              <option value="Da">Da</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-period" style="{{ labelStyle }}">Željeni period za početak</label>
+            <input id="f-period" type="text" value="{{ form.period }}" onInput="{{ onPeriod }}" style="{{ fieldBase }}" placeholder="npr. što pre / naredni mesec">
+          </div>
+          <div>
+            <label for="f-time" style="{{ labelStyle }}">Preferirani termin za kontakt</label>
+            <input id="f-time" type="text" value="{{ form.contactTime }}" onInput="{{ onContactTime }}" style="{{ fieldBase }}" placeholder="npr. radnim danima popodne">
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="f-msg" style="{{ labelStyle }}">Dodatna poruka</label>
+            <textarea id="f-msg" onInput="{{ onMessage }}" rows="4" value="{{ form.message }}" style="{{ textareaStyle }}" placeholder="Ako imaš pitanje ili poseban zahtev, napiši ga ovde."></textarea>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 14px; color: #55606d; line-height: 1.5;">
+              <input type="checkbox" checked="{{ form.consent }}" onChange="{{ onConsent }}" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #E01B24; flex-shrink: 0;">
+              <span>Saglasan/na sam sa obradom mojih podataka u svrhu kontakta i upisa. <span style="color:#E01B24;">*</span></span>
+            </label>
+            <sc-if value="{{ err.consent }}" hint-placeholder-val="{{ false }}"><div style="{{ errStyle }}">{{ err.consent }}</div></sc-if>
+          </div>
+          <input type="text" onInput="{{ onWebsite }}" tabindex="-1" autocomplete="off" style="position: absolute; left: -9999px; opacity: 0;" aria-hidden="true">
+          <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 6px;">
+            <button type="submit" style="background: #E01B24; color: #fff; font-weight: 700; font-size: 15.5px; padding: 15px 32px; border: none; border-radius: 11px; cursor: pointer; font-family: inherit; box-shadow: 0 10px 30px rgba(224,27,36,0.28);" style-hover="background: #c4141c;">POŠALJI PRIJAVU</button>
+            <span style="font-size: 14px; color: #55606d;">Ili nas pozovi: <a href="tel:+3810606037037" style="color: #E01B24; font-weight: 700;">060 6 037 037</a></span>
+          </div>
+        </form>
+      </sc-if>
+    </section>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- STRANA: KONTAKT (lokacije + FAQ) -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isKontakt }}" hint-placeholder-val="{{ false }}">
+    <section style="background: #f4f7fa; padding: 64px 20px 84px;">
+      <div style="max-width: 1240px; margin: 0 auto;">
+        <div style="max-width: 640px;">
+          <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">LOKACIJE I KONTAKT</span>
+          <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 42px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Nađi nas u Kruševcu i Varvarinu</h1>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 36px;">
+          <sc-for list="{{ locations }}" as="loc" hint-placeholder-count="2">
+            <div style="background: #fff; border: 1px solid #e5eaf0; border-radius: 18px; overflow: hidden;">
+              <iframe title="Mapa {{ loc.city }}" src="{{ loc.map }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width: 100%; height: 220px; border: 0; display: block;"></iframe>
+              <div style="padding: 24px;">
+                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin: 0; color: #0b2557;">Auto škola Dule — {{ loc.city }}</h3>
+                <div style="color: #55606d; font-size: 14.5px; line-height: 1.7; margin: 12px 0 0;">
+                  <div>📍 {{ loc.address }}</div>
+                  <div>📞 <a href="tel:+3810606037037" style="color: #0b2557; font-weight: 600;">{{ loc.phone }}</a></div>
+                  <div>✉ <a href="mailto:autoskoladule@gmail.com" style="color: #0b2557; font-weight: 600;">{{ loc.email }}</a></div>
+                  <div>🕘 {{ loc.hours }}</div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;">
+                  <a href="tel:+3810606037037" style="flex: 1; min-width: 120px; text-align: center; background: #E01B24; color: #fff; font-weight: 700; font-size: 13.5px; padding: 11px; border-radius: 9px;" style-hover="background: #c4141c; color: #fff;">Pozovi</a>
+                  <a href="{{ loc.mapLink }}" target="_blank" rel="noopener" style="flex: 1; min-width: 120px; text-align: center; background: #eef3fa; border: 1px solid #dbe6f2; color: #0b2557; font-weight: 600; font-size: 13.5px; padding: 11px; border-radius: 9px;" style-hover="background: #e2ecf7;">Otvori mapu</a>
+                  <a href="mailto:autoskoladule@gmail.com" style="flex: 1; min-width: 120px; text-align: center; background: #eef3fa; border: 1px solid #dbe6f2; color: #0b2557; font-weight: 600; font-size: 13.5px; padding: 11px; border-radius: 9px;" style-hover="background: #e2ecf7;">E-mail</a>
+                  <a href="#/upis" style="flex: 1; min-width: 120px; text-align: center; background: #34a9e1; color: #fff; font-weight: 700; font-size: 13.5px; padding: 11px; border-radius: 9px;" style-hover="background: #1f8fc7; color: #fff;">Upiši se</a>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="max-width: 900px; margin: 72px auto 0;">
+          <div style="text-align: center;">
+            <span style="color: #E01B24; font-weight: 700; font-size: 13px; letter-spacing: 1.5px;">ČESTA PITANJA</span>
+            <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(24px, 3.6vw, 36px); margin: 12px 0 0; letter-spacing: -.5px; color: #0b2557;">Sve što te zanima</h2>
+          </div>
+          <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 10px;">
+            <sc-for list="{{ faq }}" as="q" hint-placeholder-count="10">
+              <div style="background: #fff; border: 1px solid #e5eaf0; border-radius: 12px; overflow: hidden;">
+                <button onClick="{{ q.toggle }}" style="width: 100%; text-align: left; background: none; border: none; color: #0b2557; font-family: inherit; font-weight: 600; font-size: 15.5px; padding: 20px 22px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+                  <span>{{ q.question }}</span>
+                  <span style="color: #E01B24; font-size: 22px; flex-shrink: 0;">{{ q.sign }}</span>
+                </button>
+                <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding: 0 22px 20px; color: #55606d; font-size: 14.5px; line-height: 1.6;">{{ q.answer }}</div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- ============ CATEGORY DETAIL MODAL (global) ============ -->
+  <sc-if value="{{ activeCat }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDetail }}" style="position: fixed; inset: 0; z-index: 80; background: rgba(8,26,64,0.6); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto;">
+      <div onClick="{{ stop }}" style="background: #fff; border-radius: 18px; max-width: 640px; width: 100%; padding: 32px; box-shadow: 0 30px 80px rgba(8,26,64,0.4);">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #E01B24;">{{ activeCat.code }}</span>
+            <span style="color: #7a8290; font-weight: 600;">{{ activeCat.vehicle }}</span>
+          </div>
+          <button onClick="{{ closeDetail }}" aria-label="Zatvori" style="width: 40px; height: 40px; border-radius: 9px; background: #eef3fa; border: none; color: #0b2557; font-size: 20px; cursor: pointer;">✕</button>
+        </div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 20px 0 0; color: #0b2557;">{{ activeCat.seoTitle }}</h3>
+        <p style="color: #55606d; line-height: 1.6; margin: 14px 0 0;">{{ activeCat.desc }}</p>
+        <div style="display: grid; gap: 10px; margin: 22px 0 0;">
+          <div style="background: #f4f7fa; border-radius: 10px; padding: 14px 16px;"><strong style="color: #0b2557; font-size: 13px;">Kome je namenjena</strong><div style="color: #55606d; font-size: 14px; margin-top: 4px;">{{ activeCat.forWho }}</div></div>
+          <div style="background: #f4f7fa; border-radius: 10px; padding: 14px 16px;"><strong style="color: #0b2557; font-size: 13px;">Uslovi za upis</strong><div style="color: #55606d; font-size: 14px; margin-top: 4px;">{{ activeCat.condition }}</div></div>
+          <div style="background: #f4f7fa; border-radius: 10px; padding: 14px 16px;"><strong style="color: #0b2557; font-size: 13px;">Potrebna dokumenta</strong><div style="color: #55606d; font-size: 14px; margin-top: 4px;">DOPUNITI — preuzeti sa postojećeg sajta i potvrditi pre objave.</div></div>
+          <div style="background: #f4f7fa; border-radius: 10px; padding: 14px 16px;"><strong style="color: #0b2557; font-size: 13px;">Cena</strong><div style="color: #55606d; font-size: 14px; margin-top: 4px;">{{ activeCat.price }}</div></div>
+        </div>
+        <div style="background: #e9f4fb; border: 1px solid #cfe6f5; border-radius: 10px; padding: 12px 16px; margin-top: 18px; font-size: 12.5px; color: #0b2557;">ℹ Ceo cenovnik po kategorijama nalazi se na strani „Cenovnik“.</div>
+        <a href="#/upis" onClick="{{ closeDetail }}" style="display: block; text-align: center; background: #E01B24; color: #fff; font-weight: 700; padding: 15px; border-radius: 11px; margin-top: 20px;" style-hover="background: #c4141c; color: #fff;">Prijavi se za {{ activeCat.code }} kategoriju</a>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background: #081a36; padding: 56px 20px 120px; color: #9fb0c9;">
+    <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px;">
+      <div>
+        <img src="uploads/pasted-1784831520196-0.png" alt="Auto škola Dule" style="height: 52px; width: auto;">
+        <p style="font-size: 14px; line-height: 1.6; margin: 16px 0 0; max-width: 300px;">Savremena obuka, strpljivi instruktori i bezbedna vožnja — u Kruševcu i Varvarinu od 2018.</p>
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <a href="https://www.facebook.com/dule.autoskola/" target="_blank" rel="noopener" style="width: 40px; height: 40px; border-radius: 9px; background: rgba(255,255,255,0.08); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px;" style-hover="background: #E01B24; color: #fff;">f</a>
+          <a href="https://www.instagram.com/autoskoladule/" target="_blank" rel="noopener" style="width: 40px; height: 40px; border-radius: 9px; background: rgba(255,255,255,0.08); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12px;" style-hover="background: #E01B24; color: #fff;">IG</a>
+          <a href="#" target="_blank" rel="noopener" style="width: 40px; height: 40px; border-radius: 9px; background: rgba(255,255,255,0.08); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12px;" style-hover="background: #E01B24; color: #fff;">YT</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family: 'Space Grotesk', sans-serif; color: #fff; font-size: 15px; margin: 0 0 14px;">Stranice</h4>
+        <a href="#/kategorije" style="display: block; font-size: 14px; color: #9fb0c9; padding: 4px 0;" style-hover="color: #fff;">Kategorije</a>
+        <a href="#/obuka" style="display: block; font-size: 14px; color: #9fb0c9; padding: 4px 0;" style-hover="color: #fff;">Kako izgleda obuka</a>
+        <a href="#/vozni" style="display: block; font-size: 14px; color: #9fb0c9; padding: 4px 0;" style-hover="color: #fff;">Vozni park</a>
+        <a href="#/tim" style="display: block; font-size: 14px; color: #9fb0c9; padding: 4px 0;" style-hover="color: #fff;">Naš tim</a>
+        <a href="#/cenovnik" style="display: block; font-size: 14px; color: #9fb0c9; padding: 4px 0;" style-hover="color: #fff;">Cenovnik</a>
+        <a href="#/kondicioni" style="display: block; font-size: 14px; color: #9fb0c9; padding: 4px 0;" style-hover="color: #fff;">Kondicioni časovi</a>
+        <a href="#/onama" style="display: block; font-size: 14px; color: #9fb0c9; padding: 4px 0;" style-hover="color: #fff;">O nama</a>
+      </div>
+      <div>
+        <h4 style="font-family: 'Space Grotesk', sans-serif; color: #fff; font-size: 15px; margin: 0 0 14px;">Kategorije</h4>
+        <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="8">
+          <a href="#/kategorije" onClick="{{ cat.openDetail }}" style="display: block; font-size: 14px; color: #9fb0c9; padding: 4px 0;" style-hover="color: #fff;">{{ cat.optionLabel }}</a>
+        </sc-for>
+      </div>
+      <div>
+        <h4 style="font-family: 'Space Grotesk', sans-serif; color: #fff; font-size: 15px; margin: 0 0 14px;">Kontakt</h4>
+        <div style="font-size: 14px; line-height: 1.7;">
+          <div>Slobodana Jovanovića 6, Kruševac</div>
+          <div>Slobode 94, Varvarin</div>
+          <div style="margin-top: 8px;"><a href="tel:+3810606037037" style="color: #fff; font-weight: 600;">060 6 037 037</a></div>
+          <div><a href="mailto:autoskoladule@gmail.com" style="color: #fff;">autoskoladule@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div style="max-width: 1240px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12.5px; color: #6f829c; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between;">
+      <span>© {{ year }} Auto škola Dule. Sva prava zadržana.</span>
+      <span style="font-family: monospace;">Nova verzija sajta — podaci označeni DOPUNITI/POTVRDITI čekaju potvrdu vlasnika.</span>
+    </div>
+  </footer>
+
+  <!-- ============ MOBILE BOTTOM BAR ============ -->
+  <div class="dule-mobilebar" style="display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 70; background: #fff; border-top: 1px solid #e5eaf0; box-shadow: 0 -4px 20px rgba(11,37,87,0.12); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px;">
+    <a href="tel:+3810606037037" style="flex: 1; text-align: center; background: #eef3fa; border: 1px solid #dbe6f2; color: #0b2557; font-weight: 700; padding: 14px; border-radius: 10px;">📞 Pozovi</a>
+    <a href="#/upis" style="flex: 1; text-align: center; background: #E01B24; color: #fff; font-weight: 700; padding: 14px; border-radius: 10px;">Upiši se</a>
+  </div>
+
+  <!-- ============ BACK TO TOP ============ -->
+  <sc-if value="{{ showTop }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ scrollTop }}" aria-label="Nazad na vrh" style="position: fixed; right: 18px; bottom: 84px; z-index: 65; width: 46px; height: 46px; border-radius: 12px; background: #0b2557; color: #fff; border: none; cursor: pointer; display: grid; place-items: center; font-size: 20px; box-shadow: 0 8px 24px rgba(11,37,87,0.4);" style-hover="background: #E01B24; color: #fff;">↑</button>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // ============ CENTRALNI PODACI (siteData) ============
+  site = {
+    phone: "060 6 037 037",
+    phoneHref: "+3810606037037",
+    email: "autoskoladule@gmail.com",
+    fleetCount: "POTVRDITI",
+    teamCount: "POTVRDITI",
+    formEndpoint: "",
+  };
+
+  promotion = {
+    active: false,
+    title: "Nova grupa za B kategoriju",
+    text: "DOPUNITI — termin i lokacija",
+  };
+
+  rawCategories = [
+    { code: "AM", vehicle: "Mopedi / laki tricikli",
+      desc: "Prvi korak u saobraćaj — obuka za upravljanje mopedom i lakim tricikala.",
+      forWho: "Najmlađi kandidati koji žele mobilnost mopedom.",
+      condition: "Uzrast i uslovi — PROVERITI pre objave.",
+      seoTitle: "AM kategorija Kruševac i Varvarin | Auto škola Dule" },
+    { code: "A1", vehicle: "Motocikli do 125 cm³",
+      desc: "Za lakše motocikle ograničene snage — idealno za početnike na dva točka.",
+      forWho: "Kandidati koji počinju sa motociklima manje kubikaže.",
+      condition: "Uzrast i uslovi — PROVERITI pre objave.",
+      seoTitle: "A1 kategorija Kruševac | Auto škola Dule" },
+    { code: "A2", vehicle: "Motocikli srednje snage",
+      desc: "Sledeći nivo motociklističke obuke, za motore ograničene snage.",
+      forWho: "Vozači koji žele jači motocikl uz zakonsko ograničenje snage.",
+      condition: "Uzrast i uslovi — PROVERITI pre objave.",
+      seoTitle: "A2 kategorija Kruševac | Auto škola Dule" },
+    { code: "A", vehicle: "Motocikli bez ograničenja",
+      desc: "Puna motociklistička kategorija — motocikli i teški tricikli veće snage.",
+      forWho: "Iskusniji kandidati koji žele motocikl bez ograničenja snage.",
+      condition: "Uzrast i uslovi — PROVERITI pre objave.",
+      seoTitle: "A kategorija — polaganje za motor Kruševac | Auto škola Dule" },
+    { code: "B", vehicle: "Putnički automobili", featured: true,
+      desc: "Najčešći izbor — obuka za putničke automobile na modernim, bezbednim vozilima.",
+      forWho: "Svi koji žele vozačku za automobil, uključujući prve polaznike.",
+      condition: "Uzrast i uslovi — PROVERITI pre objave.",
+      seoTitle: "B kategorija Kruševac | Auto škola Dule" },
+    { code: "BE", vehicle: "Automobil + prikolica",
+      desc: "Nadogradnja B kategorije za upravljanje vozilom sa težom prikolicom.",
+      forWho: "Vozači B kategorije kojima treba vuča teže prikolice.",
+      condition: "Uzrast i uslovi — PROVERITI pre objave.",
+      seoTitle: "BE kategorija Kruševac | Auto škola Dule" },
+    { code: "C", vehicle: "Teretna vozila (kamioni)",
+      desc: "Obuka za teretna vozila. Upis moguć sa 20, praktični ispit sa navršenom 21 godinom.",
+      forWho: "Kandidati za profesionalnu vožnju teretnih vozila.",
+      condition: "Upis sa 20 g., praktični ispit sa 21 g. — ostali uslovi PROVERITI.",
+      seoTitle: "C kategorija Kruševac i Varvarin | Auto škola Dule" },
+    { code: "CE", vehicle: "Kamion + prikolica",
+      desc: "Puna teretna kategorija — teretno vozilo sa priključnim vozilom (tegljač).",
+      forWho: "Profesionalni vozači kojima treba tegljač sa prikolicom.",
+      condition: "Uzrast i uslovi — PROVERITI pre objave.",
+      seoTitle: "C i CE kategorija Kruševac i Varvarin | Auto škola Dule" },
+  ];
+
+  rawFleet = [
+    { name: "Automobil B kategorije — DOPUNITI marku i model", category: "B", type: "auto", gearbox: "Menjač: DOPUNITI", desc: "Moderno, bezbedno putničko vozilo za obuku i polaganje." },
+    { name: "Automobil B kategorije — DOPUNITI marku i model", category: "B", type: "auto", gearbox: "Menjač: DOPUNITI", desc: "Dodatno vozilo B kategorije — DOPUNITI detalje." },
+    { name: "Motocikl — DOPUNITI marku i model", category: "A", type: "moto", gearbox: "Ručni menjač", desc: "Motocikl za A/A2 obuku — DOPUNITI specifikaciju." },
+    { name: "Moped / skuter — DOPUNITI", category: "AM", type: "moto", gearbox: "Automatik", desc: "Vozilo za AM kategoriju — DOPUNITI detalje." },
+    { name: "Teretno vozilo — DOPUNITI marku i model", category: "C", type: "teretna", gearbox: "Menjač: DOPUNITI", desc: "Kamion za C kategoriju — DOPUNITI specifikaciju." },
+    { name: "Priključno vozilo — DOPUNITI", category: "CE", type: "prikljucna", gearbox: "—", desc: "Prikolica za BE/CE obuku — DOPUNITI detalje." },
+  ];
+
+  team = [
+    { name: "DOPUNITI ime", role: "Instruktor vožnje", categories: "DOPUNITI", quote: "DOPUNITI — rečenica o načinu rada instruktora." },
+    { name: "DOPUNITI ime", role: "Instruktor vožnje", categories: "DOPUNITI", quote: "DOPUNITI — rečenica o načinu rada instruktora." },
+    { name: "DOPUNITI ime", role: "Predavač teorijske nastave", categories: "Teorija", quote: "DOPUNITI — rečenica o načinu rada predavača." },
+    { name: "DOPUNITI ime", role: "Ispitivač", categories: "DOPUNITI", quote: "DOPUNITI — rečenica o pristupu na ispitu." },
+  ];
+
+  testimonials = [
+    { text: "Ovde uneti verifikovanu recenziju kandidata (npr. sa Google profila).", author: "— Ime kandidata, DOPUNITI" },
+    { text: "Ovde uneti verifikovanu recenziju kandidata (npr. sa Google profila).", author: "— Ime kandidata, DOPUNITI" },
+    { text: "Ovde uneti verifikovanu recenziju kandidata (npr. sa Google profila).", author: "— Ime kandidata, DOPUNITI" },
+  ];
+
+  steps = [
+    { num: "01", title: "Online prijava", text: "Popuniš kratak formular. Javljamo ti se i dogovaramo sve oko upisa i termina." },
+    { num: "02", title: "Teorijska nastava", text: "Kroz predavanja savladavaš propise i pripremaš se za teorijski ispit." },
+    { num: "03", title: "Praktična obuka", text: "Voziš uz strpljivog instruktora, uz izbor vozila i termina koji ti odgovara." },
+    { num: "04", title: "Polaganje ispita", text: "Izlaziš na ispit spreman/na, uz jasne savete kako da savladaš tremu." },
+  ];
+
+  benefits = [
+    { icon: "🤝", text: "Individualan i strpljiv pristup svakom kandidatu" },
+    { icon: "🧑‍🏫", text: "Mogućnost izbora instruktora" },
+    { icon: "🚗", text: "Mogućnost izbora vozila" },
+    { icon: "🗓️", text: "Dogovor oko termina koji tebi odgovara" },
+    { icon: "✨", text: "Savremena i bezbedna vozila" },
+    { icon: "🚦", text: "Priprema za realne situacije u saobraćaju" },
+    { icon: "💪", text: "Pomoć u savladavanju treme" },
+    { icon: "💻", text: "Jednostavan online upis" },
+    { icon: "📍", text: "Dve dostupne lokacije: Kruševac i Varvarin" },
+    { icon: "🎯", text: "Osam kategorija na jednom mestu" },
+  ];
+
+  rawFaq = [
+    { question: "Kada mogu da se upišem za B kategoriju?", answer: "Uslovi i minimalni uzrast — POTVRDITI pre objave prema aktuelnom pravilniku i podacima sa postojećeg sajta." },
+    { question: "Koja dokumenta su potrebna?", answer: "Spisak dokumenata — DOPUNITI sa postojećeg sajta i potvrditi pre objave." },
+    { question: "Da li mogu da biram instruktora?", answer: "Da. Imaš mogućnost izbora instruktora, vozila i termina obuke." },
+    { question: "Da li mogu da biram vozilo?", answer: "Da. Praktičnu obuku možeš pohađati na vozilu koje ti odgovara, u dogovoru sa školom." },
+    { question: "Kako se dogovaraju termini vožnje?", answer: "Termine dogovaraš direktno sa instruktorom, prilagođeno tvojim obavezama." },
+    { question: "Šta ako imam strah od vožnje?", answer: "Potpuno je normalno. Instruktor postepeno gradi tvoju sigurnost i pomaže ti da savladaš tremu." },
+    { question: "Da li organizujete kondicione časove?", answer: "Da. Kondicioni časovi namenjeni su vozačima koji imaju dozvolu, ali žele da povrate sigurnost za volanom." },
+    { question: "Da li je moguće plaćanje na rate?", answer: "Uslovi i načini plaćanja — POTVRDITI pre objave. Ne navodimo podatke dok ih vlasnik ne potvrdi." },
+    { question: "Gde se održava teorijska nastava?", answer: "Lokacija i raspored teorijske nastave — DOPUNITI pre objave." },
+    { question: "Kako funkcioniše online prijava?", answer: "Popuniš formular na sajtu, a mi ti se javljamo sa svim informacijama o upisu i terminima." },
+  ];
+
+  locations = [
+    { city: "Kruševac", address: "Slobodana Jovanovića 6, Kruševac", phone: "060 6 037 037", email: "autoskoladule@gmail.com", hours: "pon–pet 09–17h · subota 09–14h",
+      map: "https://maps.google.com/maps?q=Slobodana%20Jovanovi%C4%87a%206%2C%20Kru%C5%A1evac&t=m&z=15&output=embed&iwloc=near",
+      mapLink: "https://maps.google.com/maps?q=Slobodana%20Jovanovi%C4%87a%206%2C%20Kru%C5%A1evac" },
+    { city: "Varvarin", address: "Slobode 94, Varvarin", phone: "060 6 037 037", email: "autoskoladule@gmail.com", hours: "pon–pet 08–15h · subotom ne radi",
+      map: "https://maps.google.com/maps?q=Slobode%2094%2C%20Varvarin&t=m&z=15&output=embed&iwloc=near",
+      mapLink: "https://maps.google.com/maps?q=Slobode%2094%2C%20Varvarin" },
+  ];
+
+  partners = [
+    { name: "Lion Taxi", slotId: "partner-0", placeholder: "Logo — Lion Taxi" },
+    { name: "MCG — Moto Centar Gajić", slotId: "partner-1", placeholder: "Logo — Moto Centar Gajić" },
+    { name: "Nezavisno udruženje bajkera Kruševac", slotId: "partner-2", placeholder: "Logo — Udruženje bajkera" },
+  ];
+
+  fleetTypes = [
+    { key: "sve", label: "Sve" },
+    { key: "auto", label: "Automobili" },
+    { key: "moto", label: "Motocikli" },
+    { key: "teretna", label: "Teretna vozila" },
+    { key: "prikljucna", label: "Priključna vozila" },
+  ];
+
+  validPages = ["pocetna", "kategorije", "obuka", "vozni", "tim", "cenovnik", "kondicioni", "onama", "kontakt", "upis"];
+
+  state = {
+    page: "pocetna",
+    mobileMenuOpen: false,
+    catMenuOpen: false,
+    activeCatCode: null,
+    fleetFilter: "sve",
+    openFaq: -1,
+    showTop: false,
+    submitted: false,
+    form: { name: "", phone: "", email: "", location: "", category: "", hasLicense: "", period: "", contactTime: "", message: "", consent: false, website: "" },
+    err: {},
+  };
+
+  pageFromHash() {
+    const m = (typeof location !== "undefined" ? (location.hash || "") : "").replace(/^#\/?/, "");
+    return this.validPages.includes(m) ? m : "pocetna";
+  }
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const show = window.scrollY > 600;
+      if (show !== this.state.showTop) this.setState({ showTop: show });
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+
+    this._onHash = () => {
+      this.setState({ page: this.pageFromHash(), mobileMenuOpen: false, catMenuOpen: false });
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", this._onHash);
+    const initial = this.pageFromHash();
+    if (initial !== this.state.page) this.setState({ page: initial });
+  }
+  componentWillUnmount() {
+    if (this._onScroll) window.removeEventListener("scroll", this._onScroll);
+    if (this._onHash) window.removeEventListener("hashchange", this._onHash);
+  }
+
+  go(key) {
+    const h = "#/" + key;
+    if (location.hash === h) {
+      this.setState({ page: key, mobileMenuOpen: false, catMenuOpen: false });
+      window.scrollTo(0, 0);
+    } else {
+      location.hash = h;
+    }
+  }
+  scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+  toggleMobileMenu = () => this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+  closeMobileMenu = () => this.setState({ mobileMenuOpen: false });
+  toggleCatMenu = () => this.setState(s => ({ catMenuOpen: !s.catMenuOpen }));
+  openCatMenu = () => this.setState({ catMenuOpen: true });
+  closeCatMenu = () => this.setState({ catMenuOpen: false });
+  stop = (e) => { e.stopPropagation(); };
+
+  openDetail = (code) => (e) => {
+    if (e) e.preventDefault();
+    this.setState({ activeCatCode: code, catMenuOpen: false, mobileMenuOpen: false });
+    if (this.state.page !== "kategorije") this.go("kategorije");
+  };
+  closeDetail = () => this.setState({ activeCatCode: null });
+
+  selectFilter = (key) => () => this.setState({ fleetFilter: key });
+  toggleFaq = (i) => () => this.setState(s => ({ openFaq: s.openFaq === i ? -1 : i }));
+
+  setField = (k) => (e) => {
+    const v = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+    this.setState(s => ({ form: { ...s.form, [k]: v } }));
+  };
+  onName = this.setField("name");
+  onPhone = this.setField("phone");
+  onEmail = this.setField("email");
+  onLocation = this.setField("location");
+  onCategory = this.setField("category");
+  onLicense = this.setField("hasLicense");
+  onPeriod = this.setField("period");
+  onContactTime = this.setField("contactTime");
+  onMessage = this.setField("message");
+  onConsent = this.setField("consent");
+  onWebsite = this.setField("website");
+
+  validate() {
+    const f = this.state.form;
+    const err = {};
+    if (!f.name.trim()) err.name = "Unesi ime i prezime.";
+    if (!f.phone.trim()) err.phone = "Unesi broj telefona.";
+    else if (!/^[0-9+\s()\/-]{6,}$/.test(f.phone.trim())) err.phone = "Unesi ispravan broj telefona.";
+    if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) err.email = "Unesi ispravnu e-mail adresu.";
+    if (!f.location) err.location = "Izaberi lokaciju.";
+    if (!f.category) err.category = "Izaberi kategoriju.";
+    if (!f.consent) err.consent = "Neophodna je saglasnost sa obradom podataka.";
+    return err;
+  }
+
+  handleSubmit = async (e) => {
+    e.preventDefault();
+    if (this.state.form.website) return;
+    const err = this.validate();
+    if (Object.keys(err).length) { this.setState({ err }); return; }
+    this.setState({ err: {} });
+    if (this.site.formEndpoint) {
+      try {
+        await fetch(this.site.formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(this.state.form),
+        });
+      } catch (_) {}
+    }
+    this.setState({ submitted: true });
+    window.scrollTo(0, 0);
+  };
+
+  resetForm = () => this.setState({ submitted: false, form: { name: "", phone: "", email: "", location: "", category: "", hasLicense: "", period: "", contactTime: "", message: "", consent: false, website: "" }, err: {} });
+
+  priceRows = [
+    { cat: "AM", none: "39.900", has: { B: "20.050", BE: "20.050", C: "20.050", CE: "20.050" } },
+    { cat: "A1", none: "62.000", has: { AM: "21.900", B: "47.150", BE: "47.150", C: "47.150", CE: "47.150" } },
+    { cat: "A2", none: "79.000", has: { AM: "33.800", A1: "21.900", B: "64.150", BE: "64.150", C: "64.150", CE: "64.150" } },
+    { cat: "A", none: "96.000", has: { AM: "44.000", A1: "33.800", A2: "21.900", B: "81.150", BE: "81.150", C: "81.150", CE: "81.150" } },
+    { cat: "B", none: "92.000", has: { AM: "69.150", A1: "69.150", A2: "61.150", A: "54.800", C: "45.150", CE: "77.150" } },
+    { cat: "BE", none: "", has: { B: "29.800" } },
+    { cat: "C", none: "", has: { B: "80.300", BE: "80.300" } },
+    { cat: "CE", none: "", has: { C: "50.750" } },
+  ];
+  priceCols = ["AM", "A1", "A2", "A", "B", "BE", "C", "CE"];
+
+  priceFor(code) {
+    const row = this.priceRows.find(r => r.cat === code);
+    if (row && row.none) return row.none + " RSD (bez prethodne dozvole, sa taksama MUP-a)";
+    return "Cena zavisi od kategorije koju već poseduješ — vidi stranu Cenovnik.";
+  }
+
+  renderVals() {
+    const s = this.state;
+    const page = s.page || "pocetna";
+    const err = s.err || {};
+    const cardBase = "position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 16px; padding: 24px; border: 1px solid #e5eaf0;";
+    const cardFeatured = "position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 16px; padding: 24px; border: 2px solid #E01B24; box-shadow: 0 14px 40px rgba(224,27,36,0.12);";
+
+    const categories = this.rawCategories.map(c => ({
+      ...c,
+      codeColor: c.featured ? "#E01B24" : "#0b2557",
+      cardStyle: c.featured ? cardFeatured : cardBase,
+      optionLabel: c.code + " — " + c.vehicle,
+      price: this.priceFor(c.code),
+      openDetail: this.openDetail(c.code),
+    }));
+
+    const activeCat = s.activeCatCode ? categories.find(c => c.code === s.activeCatCode) : null;
+
+    const typeLabelMap = { auto: "Automobil", moto: "Moto", teretna: "Teretno", prikljucna: "Priključno" };
+    const fleet = this.rawFleet.map((v, i) => ({ ...v, typeLabel: typeLabelMap[v.type] || "Vozilo", slotId: "fleet-" + i }));
+    const team = this.team.map((m, i) => ({ ...m, slotId: "team-" + i }));
+    const visibleFleet = s.fleetFilter === "sve" ? fleet : fleet.filter(v => v.type === s.fleetFilter);
+
+    const filterBase = "font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 16px; border-radius: 100px; cursor: pointer; border: 1px solid #dbe6f2; background: #fff; color: #55606d;";
+    const filterActive = "font-family: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 16px; border-radius: 100px; cursor: pointer; border: 1px solid #0b2557; background: #0b2557; color: #fff;";
+    const fleetFilters = this.fleetTypes.map(f => ({
+      label: f.label,
+      select: this.selectFilter(f.key),
+      style: s.fleetFilter === f.key ? filterActive : filterBase,
+    }));
+
+    const faq = this.rawFaq.map((q, i) => ({
+      ...q,
+      open: s.openFaq === i,
+      sign: s.openFaq === i ? "−" : "+",
+      toggle: this.toggleFaq(i),
+    }));
+
+    const pcCat = "padding: 11px 10px; border: 1px solid #17408a; background: #0b2557; color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; text-align: center;";
+    const pcNone = "padding: 11px 8px; border: 1px solid #e5eaf0; background: #e9f4fb; color: #0b2557; font-weight: 700; font-size: 14px; text-align: center;";
+    const pcVal = "padding: 11px 8px; border: 1px solid #e5eaf0; background: #fff; color: #0b2557; font-weight: 600; font-size: 14px; text-align: center;";
+    const pcEmpty = "padding: 11px 8px; border: 1px solid #eef3f8; background: #f7f9fb; color: #cdd6e0; font-size: 14px; text-align: center;";
+    const priceTable = this.priceRows.map(r => ({
+      cat: r.cat,
+      catStyle: pcCat,
+      noneText: r.none ? r.none : "—",
+      noneStyle: r.none ? pcNone : pcEmpty,
+      cells: this.priceCols.map(col => {
+        const v = r.has[col];
+        return { text: v ? v : "—", style: v ? pcVal : pcEmpty };
+      }),
+    }));
+    const priceCols = this.priceCols;
+
+    const trustItems = [
+      { big: "2", label: "lokacije — Kruševac i Varvarin" },
+      { big: "8", label: "kategorija: AM, A1, A2, A, B, BE, C, CE" },
+      { big: "80%+", label: "kandidata dolazi na preporuku" },
+      { big: "Online", label: "brza prijava sa telefona" },
+      { big: "Izbor", label: "instruktora, vozila i termina" },
+    ];
+
+    const fieldBase = "width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #d4dbe4; background: #fbfcfe; color: #0b2557; font-family: inherit; font-size: 15px; outline: none;";
+    const fieldErr = "width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #E01B24; background: #fff6f6; color: #0b2557; font-family: inherit; font-size: 15px; outline: none;";
+    const fs = (k) => err[k] ? fieldErr : fieldBase;
+
+    const f = s.form;
+    const mailBody = encodeURIComponent(
+      "Ime i prezime: " + f.name + "\n" +
+      "Telefon: " + f.phone + "\n" +
+      "E-mail: " + f.email + "\n" +
+      "Lokacija: " + f.location + "\n" +
+      "Kategorija: " + f.category + "\n" +
+      "Već poseduje dozvolu: " + f.hasLicense + "\n" +
+      "Period početka: " + f.period + "\n" +
+      "Termin za kontakt: " + f.contactTime + "\n" +
+      "Poruka: " + f.message
+    );
+    const mailtoLink = "mailto:" + this.site.email + "?subject=" + encodeURIComponent("Online prijava — Auto škola Dule") + "&body=" + mailBody;
+
+    // nav aktivna stanja
+    const navLink = (key) => "color:" + (page === key ? "#E01B24" : "#3a4655") + "; font-size:14px; font-weight:600; padding:9px 11px; border-radius:8px;" + (page === key ? " background:#eef3fa;" : "");
+    const nav = {
+      pocetna: navLink("pocetna"), obuka: navLink("obuka"), vozni: navLink("vozni"),
+      tim: navLink("tim"), cenovnik: navLink("cenovnik"), kondicioni: navLink("kondicioni"), kontakt: navLink("kontakt"),
+    };
+    const navCatBtn = "font-size:14px; font-weight:600; padding:9px 11px; border-radius:8px; border:none; cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:5px; color:" + (page === "kategorije" ? "#E01B24" : "#3a4655") + "; background:" + (page === "kategorije" ? "#eef3fa" : "transparent") + ";";
+
+    return {
+      page,
+      isPocetna: page === "pocetna",
+      isKategorije: page === "kategorije",
+      isObuka: page === "obuka",
+      isVozni: page === "vozni",
+      isTim: page === "tim",
+      isCenovnik: page === "cenovnik",
+      isKondicioni: page === "kondicioni",
+      isOnama: page === "onama",
+      isKontakt: page === "kontakt",
+      isUpis: page === "upis",
+      nav, navCatBtn,
+      scrollTop: this.scrollTop,
+      mobileMenuOpen: s.mobileMenuOpen,
+      catMenuOpen: s.catMenuOpen,
+      showTop: s.showTop,
+      toggleMobileMenu: this.toggleMobileMenu,
+      closeMobileMenu: this.closeMobileMenu,
+      toggleCatMenu: this.toggleCatMenu,
+      openCatMenu: this.openCatMenu,
+      closeCatMenu: this.closeCatMenu,
+      stop: this.stop,
+      categories,
+      activeCat,
+      closeDetail: this.closeDetail,
+      trustItems,
+      steps: this.steps,
+      benefits: this.benefits,
+      team,
+      testimonials: this.testimonials,
+      fleetFilters,
+      visibleFleet,
+      faq,
+      locations: this.locations,
+      promotion: this.promotion,
+      partners: this.partners,
+      priceTable, priceCols,
+      year: new Date().getFullYear(),
+      submitted: s.submitted,
+      notSubmitted: !s.submitted,
+      form: s.form,
+      err,
+      onName: this.onName, onPhone: this.onPhone, onEmail: this.onEmail,
+      onLocation: this.onLocation, onCategory: this.onCategory, onLicense: this.onLicense,
+      onPeriod: this.onPeriod, onContactTime: this.onContactTime, onMessage: this.onMessage,
+      onConsent: this.onConsent, onWebsite: this.onWebsite,
+      handleSubmit: this.handleSubmit, resetForm: this.resetForm,
+      mailtoLink,
+      labelStyle: "display: block; font-size: 13px; font-weight: 600; color: #0b2557; margin-bottom: 7px;",
+      errStyle: "color: #E01B24; font-size: 12.5px; margin-top: 6px; font-weight: 500;",
+      fieldBase,
+      textareaStyle: fieldBase + " resize: vertical;",
+      nameFieldStyle: fs("name"),
+      phoneFieldStyle: fs("phone"),
+      emailFieldStyle: fs("email"),
+      locFieldStyle: fs("location"),
+      catFieldStyle: fs("category"),
+    };
+  }
+}
+</script>
+</body>
+</html>
